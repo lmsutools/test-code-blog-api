@@ -1,0 +1,182 @@
+{
+	"info": {
+		"_postman_id": "55f101b2-6d6d-48d9-9c81-8c97b9dd6088",
+		"name": "VacoBuilt Backend Exercise",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Get Blog Posts",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://{{API_URL}}/posts",
+					"protocol": "http",
+					"host": ["{{API_URL}}"],
+					"path": ["posts"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Blog Posts By Category",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://{{API_URL}}/posts?categoryId=2",
+					"protocol": "http",
+					"host": ["{{API_URL}}"],
+					"path": ["posts"],
+					"query": [
+						{
+							"key": "categoryId",
+							"value": "2"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Single Blog Post",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://{{API_URL}}/posts/1",
+					"protocol": "http",
+					"host": ["{{API_URL}}"],
+					"path": ["posts", "1"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Blog Categories",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://{{API_URL}}/categories/",
+					"protocol": "http",
+					"host": ["{{API_URL}}"],
+					"path": ["categories", ""]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Generate Sample Blog Data",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://{{API_URL}}/posts/generateSampleData",
+					"protocol": "http",
+					"host": ["{{API_URL}}"],
+					"path": ["posts", "generateSampleData"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create New Post",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"New Blog Post\",\n    \"text\": \"This is the new post\",\n    \"categoryId\": 1\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{API_URL}}/posts",
+					"protocol": "http",
+					"host": ["{{API_URL}}"],
+					"path": ["posts"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Blog Post",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\": 1,\n    \"title\": \"Updated Blog Post Title\",\n    \"text\": \"This is the updated post text\",\n    \"categoryId\": 2\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{API_URL}}/posts",
+					"protocol": "http",
+					"host": ["{{API_URL}}"],
+					"path": ["posts"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Blog Post",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://{{API_URL}}/posts/1",
+					"protocol": "http",
+					"host": ["{{API_URL}}"],
+					"path": ["posts", "1"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete All Posts",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://{{API_URL}}/posts",
+					"protocol": "http",
+					"host": ["{{API_URL}}"],
+					"path": ["posts"]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [""]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [""]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "API_URL",
+			"value": "localhost:5001",
+			"type": "string"
+		}
+	]
+}
